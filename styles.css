@@ -79,11 +79,6 @@ body {
     transition: opacity 0.5s ease-in-out, transform 0.6s ease-out, backdrop-filter 0.5s ease-out;
 }
 
-.container__card:hover .card__description{
-    opacity: 1;
-    transform: translateY(0);
-}
-
 .card__title {
     font-size: 2rem;
     font-weight: 200;
@@ -104,47 +99,40 @@ body {
 .card__text,
 .card__social-list {
     opacity: 0;
-    transform: translateY(20px); 
+    transform: translateY(20px);
     transition: opacity 0.6s ease-in-out, transform 0.8s ease-in-out;
 }
 
-.container__card:hover .card__title {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.2s; 
-}
-
-.container__card:hover .card__text {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.3s;
-}
-
-.container__card:hover .card__social-list {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.4s;
-}
-
-.card__social-link{
+.card__social-link {
     color: #fff;
     font-size: clamp(1.4rem, 1.6rem, 1.8rem);
     transition: color 0.2s ease-in;
 }
 
-.card__social-item:first-child:hover .card__social-link{
-    color: #33aadd;
+.card-toggle:checked+.container__card .card__description {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.card__social-item:nth-child(2):hover .card__social-link{
-    color: #ff6ec3;
+.card-toggle:checked+.container__card .card__title {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
 }
 
-.card__social-item:last-child:hover .card__social-link{
-    color: #1e1e1e;
+.card-toggle:checked+.container__card .card__text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
 }
 
-@media (min-width:880px){
+.card-toggle:checked+.container__card .card__social-list {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+@media (min-width: 1048px) {
     .container {
         flex-direction: row;
         gap: 20px;
@@ -153,3 +141,39 @@ body {
     }
 }
 
+@media (hover:hover) {
+    .container__card:hover .card__description {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .container__card:hover .card__title {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.2s;
+    }
+
+    .container__card:hover .card__text {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.3s;
+    }
+
+    .container__card:hover .card__social-list {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.4s;
+    }
+
+    .card__social-item:first-child:hover .card__social-link {
+        color: #33aadd;
+    }
+
+    .card__social-item:nth-child(2):hover .card__social-link {
+        color: #ff6ec3;
+    }
+
+    .card__social-item:last-child:hover .card__social-link {
+        color: #1e1e1e;
+    }
+}
